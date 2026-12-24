@@ -68,7 +68,7 @@ export function PrivacyView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `vektor-vault-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `desertkn7-vault-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
     setVaultMessage('Backup saved locally.');

@@ -59,9 +59,11 @@ export async function ensureNeuralModelsLoaded(): Promise<boolean> {
         setBackend: (name: string) => Promise<boolean>;
         getBackend: () => string;
         ready: () => Promise<void>;
+        setWasmPaths?: (path: string) => void;
       };
 
       try {
+        tf.setWasmPaths?.('/tfjs/');
         await tf.setBackend('webgl');
         await tf.ready();
       } catch {

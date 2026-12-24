@@ -35,7 +35,7 @@ export function LockScreen({ expectedHash, onUnlock }: LockScreenProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#f4f4f4] px-4 dark:bg-[#1a1c1f]">
       <div className="w-full max-w-xs border border-[#c8c8c8] bg-white p-6 dark:border-[#34383f] dark:bg-[#22252a]">
-        <p className="font-mono text-xs text-[#666666] dark:text-[#9ca3af]">vektor</p>
+        <p className="font-mono text-xs text-[#666666] dark:text-[#9ca3af]">DesertKn7</p>
         <h1 className="mt-1 text-base font-semibold text-[#111111] dark:text-[#f0f0f0]">
           Vault locked
         </h1>

@@ -158,7 +158,7 @@ function buildSystemInstruction(profiles: ProfileSummary[], recentSummary: strin
           .join('\n');
 
   return [
-    'You are the built-in AI Agent inside Vektor, a minimal Arch/Ubuntu-style offline-first biometric identity OS.',
+    'You are the built-in AI Agent inside DesertKn7, a minimal Arch/Ubuntu-style offline-first biometric identity OS.',
     'Keep responses concise, direct, and plain-text (no fluff or markdown spam).',
     'You can manage identities in the user vault by returning structured actions alongside your reply:',
     '- add_identity: { type: "add_identity", name, role?, notes? } — no limits on count.',
@@ -381,7 +381,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    const distDir = process.env.VEKTOR_DIST_DIR || path.resolve(__dirname, 'dist');
     if (fs.existsSync(distDir)) {
       app.use(express.static(distDir));
       app.get('/{*splat}', (_req: Request, res: Response) => {
@@ -390,9 +390,15 @@ async function startServer() {
     }
   }
 
-  httpServer.listen(port, '0.0.0.0', () => {
-    console.log(`vektor server listening on http://0.0.0.0:${port}`);
+  const host = process.env.HOST || '0.0.0.0';
+  await new Promise<void>((resolve, reject) => {
+    httpServer.once('error', reject);
+    httpServer.listen(port, host, () => {
+      console.log(`DesertKn7 server listening on http://${host}:${port}`);
+      resolve();
+    });
   });
+  return httpServer;
 }
 
-void startServer();
+export const serverReady = startServer();
