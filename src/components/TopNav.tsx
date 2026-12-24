@@ -24,7 +24,7 @@ export function TopNav({ activeView, onSelectView, onOpenEnroll }: TopNavProps) 
             onClick={() => onSelectView('recognize')}
             className="font-mono text-sm font-semibold tracking-tight text-[#111111] dark:text-[#f0f0f0] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            vektor
+            DesertKn7
           </button>
 
           <nav aria-label="Primary navigation" className="hidden md:flex h-full items-center gap-6">

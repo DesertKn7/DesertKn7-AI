@@ -120,7 +120,7 @@ export function RecognizeView({
   onSaveProfile,
 }: RecognizeViewProps) {
   const [modality, setModality] = useState<Modality>('dual');
-  const [liveEnabled, setLiveEnabled] = useState(true);
+  const [liveEnabled, setLiveEnabled] = useState(false);
   const [showBoxes, setShowBoxes] = useState(true);
   const [showPoints, setShowPoints] = useState(true);
   const [railTab, setRailTab] = useState<'vault' | 'recent'>('vault');
@@ -140,8 +140,7 @@ export function RecognizeView({
   const previewImgRef = useRef<HTMLImageElement | null>(null);
   const liveLoopTimerRef = useRef<number | null>(null);
   const liveBusyRef = useRef(false);
-  const liveEnabledRef = useRef(true);
-  const autoStartedRef = useRef(false);
+  const liveEnabledRef = useRef(false);
   const trackerRef = useRef(new MultiFaceTracker({ maxHistory: 5, boxAlpha: 0.45, maxMissed: 3 }));
   const sourceDimsRef = useRef<{ w: number; h: number }>({ w: 640, h: 480 });
   const profilesRef = useRef(profiles);
@@ -768,13 +767,6 @@ export function RecognizeView({
     },
     [attachMicStream, startCamera, stopCamera, stopMic],
   );
-
-  // Auto-start live testing on initial mount; switch turns it ON/OFF
-  useEffect(() => {
-    if (autoStartedRef.current) return;
-    autoStartedRef.current = true;
-    void toggleLiveMode(true);
-  }, [toggleLiveMode]);
 
   const handleModalityChange = useCallback(
     (nextMod: Modality) => {

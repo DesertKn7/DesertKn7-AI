@@ -15,11 +15,11 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Vektor — Offline Face & Voice Recognition',
-          short_name: 'Vektor',
+          name: 'DesertKn7 — Offline Face & Voice Recognition',
+          short_name: 'DesertKn7',
           description: 'Local, privacy-first face and voice recognition for portable devices running completely offline.',
-          theme_color: '#F6F7F9',
-          background_color: '#F6F7F9',
+          theme_color: '#F4F4F4',
+          background_color: '#F4F4F4',
           display: 'standalone',
           start_url: '/',
           scope: '/',
@@ -47,7 +47,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/api\//],
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2,bin,wasm}'],
           runtimeCaching: [
             {
               urlPattern: /\/models\/.*/i,
@@ -113,6 +113,19 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+          const wasmSource = path.resolve(
+            __dirname,
+            'node_modules/@tensorflow/tfjs-backend-wasm/dist',
+          );
+          const wasmTarget = path.resolve(distDir, 'tfjs');
+          if (fs.existsSync(distDir) && fs.existsSync(wasmSource)) {
+            fs.mkdirSync(wasmTarget, { recursive: true });
+            for (const file of fs.readdirSync(wasmSource)) {
+              if (file.endsWith('.wasm') || file.endsWith('.worker.js')) {
+                fs.copyFileSync(path.join(wasmSource, file), path.join(wasmTarget, file));
+              }
+            }
           }
         },
       },

@@ -39,7 +39,7 @@ export function HistoryView({ history, onClearHistory }: HistoryViewProps) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `vektor-log-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `desertkn7-log-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };

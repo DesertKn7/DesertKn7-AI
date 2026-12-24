@@ -1,18 +1,31 @@
 {
-  "name": "react-example",
+  "name": "vektor-offline",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "main": "desktop/main.cjs",
+  "description": "Local, privacy-first face and voice recognition for Linux.",
+  "homepage": "https://github.com/DesertKn7/DesertKn7-AI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DesertKn7/DesertKn7-AI.git"
+  },
+  "author": "DesertKn7",
+  "desktopName": "DesertKn7",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop:build": "npm run build && node scripts/build-desktop.mjs",
+    "desktop:run": "npm run desktop:build && electron .",
+    "desktop:dist": "npm run desktop:build && electron-builder --linux AppImage"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "@vladmandic/face-api": "^1.7.15",
@@ -29,10 +42,32 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "vite-plugin-pwa": "^2.0.0"
+  },
+  "build": {
+    "appId": "com.desertkn7.desktop",
+    "productName": "DesertKn7",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop-dist/**/*",
+      "dist/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "public/pwa-512x512.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    }
   }
 }

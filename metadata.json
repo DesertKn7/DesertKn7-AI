@@ -1,5 +1,5 @@
 {
-  "name": "Vektor — Offline Face & Voice Recognition",
+  "name": "DesertKn7 — Offline Face & Voice Recognition",
   "description": "Local, privacy-first face and voice recognition for portable devices. Runs completely offline with low-latency on-device matching and zero cloud data transfer.",
   "requestFramePermissions": ["camera", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
